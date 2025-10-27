@@ -9,11 +9,11 @@ import { Route, Router, Routes } from '@angular/router';
   styleUrl: './header.css',
 })
 export class Header {
- constructor(private userHttpService: UserHttpService, private routes: Router){}
+  constructor(private userHttpService: UserHttpService, private routes: Router) { }
 
- logout(){
-  this.userHttpService.logOut();
-  this.routes.navigateByUrl('auth/signin');
-}
+  logout() {
+    this.userHttpService.logOut();
+    this.routes.navigateByUrl('auth/signin');
+  }
 
 }

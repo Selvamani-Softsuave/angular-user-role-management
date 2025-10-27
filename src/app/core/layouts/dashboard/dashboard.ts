@@ -11,8 +11,8 @@ import { roleEnum, User } from '../../model/user.model';
 export class Dashboard {
   currentUser: User | null = null;
   currentTime: Date = new Date();
-  // roleEnum: roleEnum;
-  constructor(private userService: UserHttpService) {}
+  roleEnum = roleEnum;
+  constructor(private userService: UserHttpService) { }
 
   ngOnInit(): void {
     // Load current user (from service or localStorage)

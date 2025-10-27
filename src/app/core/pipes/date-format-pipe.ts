@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 @Pipe({
   name: 'dateFormat',
   standalone: false,
-  pure: false
+  pure: true
 })
 export class DateFormatPipe implements PipeTransform {
 

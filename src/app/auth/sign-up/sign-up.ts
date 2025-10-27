@@ -11,18 +11,18 @@ import { User } from '../../core/model/user.model';
   styleUrl: './sign-up.css',
 })
 export class SignUp {
-  constructor( private router: Router, private userHttpService: UserHttpService){}
+  constructor(private router: Router, private userHttpService: UserHttpService) { }
   ngOnInit() {
     // console.log(this.data);
   }
 
   signupForm = new FormGroup({
-   userId: new FormControl(0),
+    userId: new FormControl(0),
     emailId: new FormControl('', [Validators.required]),
     fullName: new FormControl('', [Validators.required]),
     password: new FormControl('', Validators.required),
   });
-  
+
   onSubmit() {
     const raw = this.signupForm.value;
     const admin = "./src/assets/images/admin.png";
@@ -38,7 +38,7 @@ export class SignUp {
           id: newId.toString(),
           profilePhoto: userImg,
         };
-  
+
         this.userHttpService.signUp(user).subscribe({
           next: (res) => {
             console.log('User created:', res);
@@ -50,5 +50,5 @@ export class SignUp {
       error: (err) => console.error('Failed to get new user ID:', err)
     });
   }
-  
+
 }

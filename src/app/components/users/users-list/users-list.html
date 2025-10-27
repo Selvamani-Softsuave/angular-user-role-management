@@ -1,10 +1,10 @@
 <div class="container mt-4">
     <!-- <h3>Welcome, {{ currentUser?.fullName }} ({{ currentUser?.role != undefined ? roleEnum[currentUser?.role] : ''}})</h3> -->
-     <div class="">
-    <h3 *ngIf="currentUser">
-        Welcome, {{ currentUser.fullName }} ({{ currentUser.role != undefined ? roleEnum[currentUser.role] : ''}})
-      </h3>
-    <!-- <button class="btn btn-danger mb-3" (click)="logout()">Logout</button> -->
+    <div class="">
+        <h3 *ngIf="currentUser">
+            Welcome, {{ currentUser.fullName }} ({{ currentUser.role != undefined ? roleEnum[currentUser.role] : ''}})
+        </h3>
+        <!-- <button class="btn btn-danger mb-3" (click)="logout()">Logout</button> -->
     </div>
     <!-- Admin can view all users and toggle their activation -->
     <div *ngIf="currentUser?.role === roleEnum.Admin">
@@ -39,8 +39,9 @@
                             (click)="toggleActive(u.id, u)">
                             {{ u.isActive ? 'Deactivate' : 'Activate' }}
                         </button>
-                        <button class="btn btn-sm btn-success me-3" (click)="onEdit(u)" [routerLink]="['/users/edit-user', u.id]">
-                            <i class="bi bi-pencil-fill" ></i>
+                        <button class="btn btn-sm btn-success me-3" (click)="onEdit(u)"
+                            [routerLink]="['/users/edit-user', u.id]">
+                            <i class="bi bi-pencil-fill"></i>
                         </button>
 
                         <button class="btn btn-sm btn-danger" (click)="onDelete(u.id)">
@@ -82,13 +83,18 @@
                     <td>{{ u.updatedOn | dateFormat}}</td>
                     <td>
                         <button [ngClass]="u.isActive ? 'btn btn-sm btn-warning me-3' : 'btn btn-sm btn-primary me-3'"
-                            *ngIf="u.role === roleEnum.User" (click)="toggleActive(u.id, u)">
+                            *ngIf="u.role != roleEnum.Admin" (click)="toggleActive(u.id, u)">
                             {{ u.isActive ? 'Deactivate' : 'Activate' }}
                         </button>
-                        <button *ngIf="(u.role === roleEnum.User) || (u.role === roleEnum.Manager && currentUser?.id === u.id)"
-                            class="btn btn-sm btn-success me-3" (click)="onEdit(u)"  [routerLink]="['/users/edit-user', u.id]">
+                        <button
+                            *ngIf="(u.role === roleEnum.User) || (u.role === roleEnum.Manager && currentUser?.id === u.id)"
+                            class="btn btn-sm btn-success me-3" (click)="onEdit(u)"
+                            [routerLink]="['/users/edit-user', u.id]">
                             <i class="bi bi-pencil-fill"></i>
                         </button>
+                        <!-- <button class="btn btn-sm btn-danger" (click)="onDelete(u.id)">
+                            <i class="bi bi-trash-fill"></i>
+                        </button> -->
 
                     </td>
                 </tr>
@@ -122,7 +128,7 @@
                     <td>{{ currentUser?.emailId }}</td>
                     <td *ngIf="currentUser">
                         {{ roleEnum[currentUser.role] }}
-                      </td>
+                    </td>
                     <td>{{ currentUser?.isActive ? 'Active' : 'Inactive' }}</td>
                     <td>{{ currentUser?.createdOn | dateFormat}}</td>
                     <td>{{ currentUser?.updatedOn | dateFormat}}</td>
@@ -132,8 +138,9 @@
                             (click)="toggleActive(currentUser?.id, currentUser)">
                             {{ currentUser?.isActive ? 'Deactivate' : 'Activate' }}
                         </button>
-                        <button class="btn btn-sm btn-success me-3" (click)="onEdit(currentUser)"  [routerLink]="['/users/edit-user', currentUser?.id]">
-                            <i class="bi bi-pencil-fill" ></i>
+                        <button class="btn btn-sm btn-success me-3" (click)="onEdit(currentUser)"
+                            [routerLink]="['/users/edit-user', currentUser?.id]">
+                            <i class="bi bi-pencil-fill"></i>
                         </button>
                         <button class="btn btn-sm btn-danger" (click)="onDelete(currentUser?.id)">
                             <i class="bi bi-trash-fill"></i>

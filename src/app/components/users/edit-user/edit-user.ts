@@ -15,7 +15,7 @@ export class EditUser implements OnInit {
   user!: User;
   currentUser!: User | null;
   roleEnum = roleEnum;
-  roleKeys :(keyof typeof roleEnum)[] = []; 
+  roleKeys: (keyof typeof roleEnum)[] = [];
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -69,20 +69,20 @@ export class EditUser implements OnInit {
   saveEdit() {
 
     const formValue = this.editForm.value;
-  
+
     const updatedUser: User = {
       ...this.user,
       fullName: formValue.fullName,
       emailId: formValue.emailId,
-      role: Number(formValue.role),         
+      role: Number(formValue.role),
       isActive: formValue.isActive === true || formValue.isActive === 'true',
       updatedOn: new Date(),
-      updatedBy: this.currentUser?.fullName, 
+      updatedBy: this.currentUser?.fullName,
     };
-  
+
     this.userService.updateUser(updatedUser);
   }
-  
+
 
   cancel() {
     this.router.navigate(['/users/list']);

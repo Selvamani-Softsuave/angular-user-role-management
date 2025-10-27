@@ -28,7 +28,7 @@ import { Dashboard } from './core/layouts/dashboard/dashboard';
     AppRoutingModule, 
     AuthModule,
     UserModule,
-    HttpClientModule
+    HttpClientModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners()

@@ -16,11 +16,11 @@ export class SignIn {
     this.userInput = value;
   }
 
-  constructor( private router: Router, private userHttpService: UserHttpService){}
+  constructor(private router: Router, private userHttpService: UserHttpService) { }
 
   loginForm = new FormGroup({
-    emailId : new FormControl('', [Validators.required,]),
-    password : new FormControl('', [Validators.required])
+    emailId: new FormControl('', [Validators.required,]),
+    password: new FormControl('', [Validators.required])
   });
 
   onSubmit() {
@@ -29,15 +29,15 @@ export class SignIn {
     const emailId = request.emailId ?? '';
     const password = request.password ?? '';
     this.userHttpService.signIn(emailId, password).subscribe({
-      next: (res) =>{
+      next: (res) => {
         this.router.navigateByUrl("/dashboard");
       },
-      error:  (error: Error) =>{
+      error: (error: Error) => {
         console.log(error);
         alert(error.message);
       }
     });
-    
-    
+
+
   }
 }

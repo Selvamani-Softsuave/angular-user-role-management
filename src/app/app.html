@@ -1,4 +1,3 @@
-
 <div class="d-flex flex-column min-vh-100">
 
   <!-- Header -->
@@ -6,22 +5,18 @@
 
   <!-- Main Area: Sidebar + Content -->
   <div class="d-flex flex-grow-1">
-    
+
     <!-- Sidebar -->
     <nav class="bg-dark text-white p-3" style="width: 220px;">
       <ul class="nav flex-column">
         <li class="nav-item">
-          <a class="nav-link text-white" routerLink="/dashboard" [routerLinkActive]="'active'">Dashboard</a>
+          <a class="nav-link text-white" routerLink="/dashboard" [routerLinkActive]="'active'">
+            <img src="public/images/dashboard.png" alt="Dashboard" width="18" height="18" class="me-2">Dashboard</a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link text-white" routerLink="/auth/signin" [routerLinkActive]="'active'">SignIn</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-white" routerLink="/auth/signup" [routerLinkActive]="'active'">SingUp</a>
-        </li>
-       
-        <li class="nav-item">
-          <a class="nav-link text-white" routerLink="/users/list" [routerLinkActive]="'active'">Employees</a>
+          <a class="nav-link text-white" routerLink="/users/list" [routerLinkActive]="'active'">
+            <img src="public/images/user_menu.png" alt="Dashboard" width="18" height="18" class="me-2">Users</a>
         </li>
       </ul>
     </nav>
@@ -39,4 +34,3 @@
   </footer>
 
 </div>
-

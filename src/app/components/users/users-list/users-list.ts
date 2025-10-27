@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserHttpService } from '../../../core/service/user-http-service';
-import {  User } from '../../../core/model/user.model';
+import { User } from '../../../core/model/user.model';
 import { roleEnum } from '../../../core/model/user.model';
 import { Router } from '@angular/router';
 import { isCaptureEventType } from '@angular/core/primitives/event-dispatch';
@@ -18,7 +18,7 @@ export class UsersList implements OnInit {
   roleEnum = roleEnum;
   currentUser: User | null | undefined;
   dateFormatPipe: DateFormatPipe = new DateFormatPipe;
-  constructor(private userHttpService: UserHttpService,private routes: Router ) { }
+  constructor(private userHttpService: UserHttpService, private routes: Router) { }
   ngOnInit(): void {
     this.userHttpService.getAllUsers();
     this.userHttpService.users.subscribe({
@@ -29,22 +29,22 @@ export class UsersList implements OnInit {
     this.currentUser = this.userHttpService.currentUser;
   }
 
-  logout(){
+  logout() {
     this.userHttpService.logOut();
     this.routes.navigateByUrl('auth/signin');
   }
   toggleActive(id: string | null | undefined, user: User | undefined | null): void {
-    if(user != null){
+    if (user != null) {
       user.isActive = !user?.isActive;
       user.updatedOn = new Date();
       user.updatedBy = this.currentUser?.fullName;
     }
     this.userHttpService.toggleActive(id, user);
   }
-  onEdit(user: User | undefined | null){
+  onEdit(user: User | undefined | null) {
     // this.userHttpService.currentUser;
   }
-  onDelete(id: string | null | undefined){
+  onDelete(id: string | null | undefined) {
     this.userHttpService.deleteUser(id);
   }
 

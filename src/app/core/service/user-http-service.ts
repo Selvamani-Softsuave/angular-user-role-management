@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { UserService } from './user-service';
 import { roleEnum, User } from '../model/user.model';
 import { BehaviorSubject, map, Observable, of, throwError } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
@@ -10,7 +9,6 @@ import { Router } from '@angular/router';
 })
 export class UserHttpService {
 
-  
   baseUrl: string = "http://localhost:3000/users"
   private users$ = new BehaviorSubject<User[]>([]);
   users = this.users$.asObservable();
@@ -18,15 +16,15 @@ export class UserHttpService {
   private currentUserBeh = new BehaviorSubject<User | null>(null);
   currentUser$ = this.currentUserBeh.asObservable();
 
-  constructor(private userService: UserService, private httpClient: HttpClient, private route: Router) {
+  constructor( private httpClient: HttpClient, private route: Router) {
     const savedUser = localStorage.getItem('currentUser');
     if (savedUser) {
       const user: User = JSON.parse(savedUser);
       this.currentUserBeh.next(user);
     }
-   }
+  }
 
-  get currentUser(): User | null{
+  get currentUser(): User | null {
     return this.currentUserBeh.value;
   }
 
@@ -72,7 +70,7 @@ export class UserHttpService {
     );
   }
 
-  signUp(newUser: Omit<User,  'createdBy' | 'updatedBy' | 'role' | 'isActive' | 'isLoggedIn' | 'createdOn' | 'updatedOn'>): Observable<User> {
+  signUp(newUser: Omit<User, 'createdBy' | 'updatedBy' | 'role' | 'isActive' | 'isLoggedIn' | 'createdOn' | 'updatedOn'>): Observable<User> {
     const createdUser: User = {
       ...newUser,
       isActive: true,
@@ -82,7 +80,7 @@ export class UserHttpService {
       createdBy: newUser.fullName,
       updatedBy: undefined,
       role: roleEnum.User,
-      
+
 
     };
     return this.httpClient.post<User>(this.baseUrl, createdUser);
@@ -100,10 +98,6 @@ export class UserHttpService {
         const maxId = users.length > 0 ? Math.max(...users.map(u => u.userId)) : 0;
         return maxId + 1;
       }));
-  }
-
-  getUserList() {
-    return this.userService.userList$;
   }
 
   toggleActive(id: string | null | undefined, user: User | undefined | null) {

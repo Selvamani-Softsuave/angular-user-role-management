@@ -12,23 +12,23 @@
 //     isLoggedIn: boolean = false;
 //     isActive: boolean = true;
 // }
-export interface User{
+export interface User {
     id: string | null,
-    userId:number,
-    fullName: string ,
-    emailId: string ,
+    userId: number,
+    fullName: string,
+    emailId: string,
     password: string,
     createdOn: Date | undefined,
-    createdBy: string | undefined ,
-    updatedOn: Date | undefined ,
+    createdBy: string | undefined,
+    updatedOn: Date | undefined,
     updatedBy: string | undefined,
-    role:roleEnum,
-    isLoggedIn: boolean ,
-    isActive: boolean ,
-    profilePhoto:string
+    role: roleEnum,
+    isLoggedIn: boolean,
+    isActive: boolean,
+    profilePhoto: string
 }
 
-export enum roleEnum{
+export enum roleEnum {
     Admin = 0,
     Manager = 1,
     User = 2,
