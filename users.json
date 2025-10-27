@@ -1,0 +1,64 @@
+{
+  "users": [
+    {
+      "userId": 1,
+      "fullName": "Admin",
+      "password": "12345678",
+      "emailId": "admin@gmail.com",
+      "role": 0,
+      "createdBy": "selvamani",
+      "updatedBy": "Selvamani",
+      "createdOn": null,
+      "updatedOn": "2025-10-27T09:59:27.146Z",
+      "isActive": true,
+      "isLoggedIn": false,
+      "id": "6559",
+      "profilePhoto": "admin.png"
+    },
+    {
+      "id": "21bf",
+      "userId": 2,
+      "emailId": "manager@gmail.com",
+      "fullName": "Manager",
+      "password": "hello",
+      "isActive": true,
+      "isLoggedIn": false,
+      "createdOn": "2025-10-25T11:40:50.611Z",
+      "createdBy": "Hello",
+      "role": 1,
+      "profilePhoto": "manager.png",
+      "updatedOn": "2025-10-27T09:59:43.730Z",
+      "updatedBy": "Admin"
+    },
+    {
+      "id": "49d9",
+      "userId": 3,
+      "emailId": "user1@gmail.com",
+      "fullName": "User1",
+      "password": "abcd",
+      "isActive": true,
+      "isLoggedIn": false,
+      "createdOn": "2025-10-25T12:34:40.188Z",
+      "createdBy": "ABCD",
+      "role": 2,
+      "updatedOn": "2025-10-27T09:59:59.707Z",
+      "updatedBy": "Admin",
+      "profilePhoto": "user.png"
+    },
+    {
+      "id": "4",
+      "userId": 4,
+      "emailId": "user2@gmail.com",
+      "fullName": "User2",
+      "password": "user",
+      "isActive": true,
+      "isLoggedIn": false,
+      "createdOn": "2025-10-27T07:29:34.875Z",
+      "createdBy": "User",
+      "role": 2,
+      "updatedOn": "2025-10-27T10:00:48.898Z",
+      "updatedBy": "Admin",
+      "profilePhoto": "user.png"
+    }
+  ]
+}

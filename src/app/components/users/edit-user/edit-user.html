@@ -1,0 +1,40 @@
+<div class="container mt-4">
+    <h3>Edit User - {{ user.fullName }}</h3>
+  
+    <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+      <div class="mb-3">
+        <label>Full Name</label>
+        <input type="text" class="form-control" formControlName="fullName">
+      </div>
+  
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" class="form-control" formControlName="emailId">
+      </div>
+  
+      <div class="mb-3" *ngIf="currentUser?.role != roleEnum.User">
+        <label>Role</label>
+        <select class="form-select" formControlName="role">
+          <!-- <option *ngFor="let r of [roleEnum.User, roleEnum.Manager, roleEnum.Admin]" [value]="r">{{ r }}</option> -->
+          <option 
+          *ngFor="let key of roleKeys" 
+          [value]="roleEnum[key]"
+        >
+          {{ key }}
+        </option>
+        </select>
+      </div>
+  
+      <div class="mb-3">
+        <label>Status</label>
+        <select class="form-select" formControlName="isActive">
+          <option [value]="true">Active</option>
+          <option [value]="false">Inactive</option>
+        </select>
+      </div>
+  
+      <button type="submit" class="btn btn-success me-2">Save</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    </form>
+  </div>
+  

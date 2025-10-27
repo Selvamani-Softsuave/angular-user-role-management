@@ -1,7 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { Dashboard } from './core/layouts/dashboard/dashboard';
 
-const routes: Routes = [];
+const routes: Routes = [
+  {path: '', redirectTo:'auth/signin', pathMatch:'full'},
+  {path: 'dashboard', component: Dashboard},
+  {path: 'auth', title: "Authentication",loadChildren: () => import('./auth/auth-module/auth-module').then(m => m.AuthModule)},
+  {path:'users', title: "Users", loadChildren: ()=> import('./components/users/user-module/user-module').then(m=> m.UserModule)}
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

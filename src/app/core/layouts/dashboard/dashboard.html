@@ -1,0 +1,23 @@
+<div class="dashboard-container text-center mt-5">
+    <h2 class="fw-bold mb-3">Welcome back, {{ currentUser?.fullName || 'Guest' }} 👋</h2>
+  
+    <p class="lead text-muted mb-4">
+      You are logged in as 
+      <span class="fw-semibold text-primary" *ngIf="currentUser">
+       
+            <!-- {{ roleEnum[currentUser.role] }} -->
+         
+      </span>
+    </p>
+  
+    <div class="info-box mx-auto mt-4 p-4 shadow-sm rounded">
+      <p><strong>Email:</strong> {{ currentUser?.emailId || 'Not available' }}</p>
+      <p><strong>Status:</strong> 
+        <span [ngClass]="{'text-success': currentUser?.isActive, 'text-danger': !currentUser?.isActive}">
+          {{ currentUser?.isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </p>
+      <p><strong>Current Time:</strong> {{ currentTime | date:'medium' }}</p>
+    </div>
+  </div>
+  
